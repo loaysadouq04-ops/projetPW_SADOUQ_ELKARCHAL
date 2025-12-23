@@ -1,0 +1,732 @@
+/* --------- RESET SIMPLE --------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    background: #f4f5fb;
+    color: #222;
+}
+
+/* Mode sombre (ajouté sur body via JS) */
+body.dark {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+/* --------- GÉNÉRAL --------- */
+.container {
+    width: min(1100px, 100% - 2rem);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 3rem 0;
+}
+
+.bg-light {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title.light-title {
+    color: #fff;
+}
+
+/* Boutons + animations */
+.btn {
+    position: relative;
+    display: inline-block;
+    padding: 0.6rem 1.3rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: #0052cc;
+    color: #fff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    overflow: hidden;
+}
+
+.btn.primary {
+    background: #0052cc;
+    color: #fff;
+}
+
+.btn.secondary {
+    background: #fff;
+    color: #0052cc;
+    border: 1px solid #0052cc;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: skewX(-20deg);
+    transition: left 0.4s ease;
+}
+
+.btn:hover::before {
+    left: 120%;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* --------- HEADER & NAV --------- */
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+body.dark .site-header {
+    background: #161b22;
+    border-color: #30363d;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logo {
+    height: 36px;
+}
+
+.brand-text {
+    font-weight: 700;
+    color: inherit;
+}
+
+/* Nav desktop */
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background: #0052cc;
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.dark-toggle {
+    margin-left: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 0.25rem 0.7rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Burger menu (mobile) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0.25rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 22px;
+    height: 2px;
+    background: #222;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+body.dark .nav-toggle span {
+    background: #e6edf3;
+}
+/* ===== HERO AVEC IMAGE FLOUE ===== */
+
+.hero {
+    position: relative;
+    min-height: 70vh;
+    padding: 4rem 0;
+
+    background-image: url("../images/hero-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* couche floue */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../images/hero-bg.jpg");
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(6px);
+    transform: scale(1.1); /* évite les bords flous */
+    z-index: 0;
+}
+
+/* overlay sombre pour lisibilité */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+/* contenu au-dessus */
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+}
+/* ===== ACTUALITÉS : 2e IMAGE + TRANSITION ===== */
+
+.section-actualites {
+    position: relative;
+    padding: 5rem 0;
+
+    background-image: 
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.25),
+            rgba(255, 255, 255, 0.9)
+        ),
+        url("../images/actualites-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* contenu au-dessus */
+.section-actualites .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* titres */
+.section-actualites h2,
+.section-actualites h3 {
+    color: #000000;
+}
+
+/* texte */
+.section-actualites p {
+    color: #15181e;
+}
+
+
+/* --------- CARROUSEL --------- */
+.carousel-container {
+    position: relative;
+}
+
+.carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.carousel-slide {
+    display: none;
+    padding: 1.6rem;
+}
+
+.carousel-slide.active {
+    display: block;
+}
+
+.carousel-slide h3 {
+    margin-bottom: 0.3rem;
+}
+
+/* Flèches */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    border: none;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 0.9rem;
+}
+
+.carousel-arrow.left {
+    left: 10px;
+}
+
+.carousel-arrow.right {
+    right: 10px;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: #c0c4d6;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.dot.active {
+    transform: scale(1.3);
+    background: #0052cc;
+}
+
+/* --------- GRID + CARTES --------- */
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.cards-3 {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.cards-2 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+    padding: 1.4rem;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .card {
+    background: #161b22;
+}
+/* ===== CARTE ENSEIGNANT ===== */
+
+/* ===== CARTE ENSEIGNANT ===== */
+
+.teacher-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ZONE PHOTO (TOUJOURS VISIBLE) */
+.teacher-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #e5e7eb; /* gris clair */
+    margin-bottom: 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+/* IMAGE DANS LA ZONE */
+.teacher-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.programme-card h3 {
+    margin-bottom: 0.4rem;
+}
+
+/* Programmes détaillés */
+.programme-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.7rem;
+}
+
+.programme-media {
+    max-width: 100%;
+}
+
+.programme-img {
+    display: block;
+    width: 100%;
+    border-radius: 0.9rem;
+    object-fit: cover;
+}
+
+/* --------- TABLE --------- */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+    background: #ffffff;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+body.dark .styled-table {
+    background:  #f9fafb;
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body.dark .styled-table th,
+body.dark .styled-table td {
+    border-color: #30363d;
+}
+
+.styled-table thead {
+    background: #0052cc;
+    color: #fff;
+}
+
+.note {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* --------- PAGE HEADER --------- */
+.page-header {
+    padding: 2.4rem 0 1.4rem;
+}
+
+/* --------- CONTACT --------- */
+.contact-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    font: inherit;
+}
+
+body.dark input,
+body.dark textarea {
+    background: #0d1117;
+    border-color: #30363d;
+    color: #e6edf3;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #0052cc;
+    outline-offset: 1px;
+}
+
+.form-message {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* ===== PARTENAIRES : MODE MANUEL ===== */
+
+.partners-carousel {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;        /* affichage en grille */
+    justify-content: center;
+    padding: 1rem 0;
+}
+.partner-logo {
+    flex: 0 0 auto;
+    width: 140px;
+    background: #ffffff;
+    padding: 0.6rem;
+    border-radius: 0.9rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.8rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.dark .partner-logo {
+    background: #161b22;
+}
+
+.partner-logo img {
+    max-width: 100%;
+    max-height: 60px;
+    object-fit: contain;
+    margin-bottom: 0.4rem;
+}
+
+/* --------- FOOTER --------- */
+.site-footer {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    margin-top: 2rem;
+}
+
+body.dark .site-footer {
+    border-color: #30363d;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+/* --------- REVEAL ANIMATION --------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --------- RESPONSIVE --------- */
+@media (max-width: 768px) {
+    .site-nav {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: #ffffff;
+        width: 100%;
+        max-width: 280px;
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    body.dark .site-nav {
+        background: #161b22;
+    }
+
+    .site-nav.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .styled-table {
+        min-width: 100%;
+    }
+
+    .programme-detail {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== PARTENAIRES : ALIGNEMENT PARFAIT ===== */
+
+.partner-logo {
+    flex: 0 0 auto;
+    width: 160px;
+    height: 120px;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    text-decoration: none;
+    color: #222;
+    font-size: 0.75rem;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.partner-logo:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.partner-logo img {
+    max-width: 100%;
+    max-height: 55px;
+    object-fit: contain;
+    margin-bottom: 6px;
+}
+/* ===== SLIDER ACTUALITÉS : CARTE BLANCHE ===== */
+
+.section-actualites .carousel-slide {
+    background-color: #ffffff !important;
+    color: #111827;
+}
+
+/* Titre dans la carte */
+.section-actualites .carousel-slide h3 {
+    color: #000000;
+}
+
+/* Texte dans la carte */
+.section-actualites .carousel-slide p {
+    color: #374151;
+}
+/* ===== LIAISON VISUELLE ENTRE LES 2 PHOTOS ===== */
+
+/* ===== LIAISON VISUELLE ENTRE LES DEUX PHOTOS ===== */
+
+.section.section-actualites {
+    position: relative;
+    padding: 5rem 0;
+
+    /* photo + dégradé de liaison */
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(255, 255, 255, 1),   /* bas = blanc */
+            rgba(255, 255, 255, 0.8),
+            rgba(0, 0, 0, 0.25)       /* haut = sombre */
+        ),
+        url("../images/actualites-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* le contenu reste au-dessus */
+.section.section-actualites .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ===== EFFET AU SCROLL ===== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formations – Département Informatique EFREI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand">
+            <img src="images/logo-efrei.png" alt="Logo EFREI" class="logo">
+            <span class="brand-text">Département Informatique</span>
+        </a>
+
+        <button class="nav-toggle" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="mainNav">
+            <a href="index.html" class="nav-link">Accueil</a>
+            <a href="formations.html" class="nav-link active">Formations</a>
+            <a href="equipe.html" class="nav-link">Équipe enseignante</a>
+            <a href="contact.html" class="nav-link">Contact / À propos</a>
+            <button id="darkToggle" class="dark-toggle" type="button" aria-label="Activer le mode sombre">🌙</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="page-header">
+        <div class="container">
+            <h1>Nos formations en Informatique</h1>
+            <p>Programmes d’ingénieur et d’expert du numérique, avec alternance et ouverture internationale.</p>
+        </div>
+    </section>
+
+    <!-- DÉTAIL DES PROGRAMMES -->
+    <section class="section reveal" id="programmes">
+        <div class="container">
+            <h2 class="section-title">Les grands programmes</h2>
+
+            <!-- CYCLE INGÉNIEUR -->
+            <article id="cycle-ingenieur" class="programme-detail card">
+                <div class="programme-media">
+                    <img src="images/programme-cycle-ingenieur.jpg" alt="Étudiants du cycle ingénieur" class="programme-img">
+                </div>
+                <div class="programme-content">
+                    <h3>Cycle Ingénieur – Programme Grande École</h3>
+                    <p>
+                        Parcours en 5 ans avec cycle préparatoire puis cycle ingénieur. Spécialisations possibles
+                        en cybersécurité, data & IA, systèmes embarqués, réseaux, développement logiciel, etc.
+                    </p>
+                    <ul>
+                        <li>Bac à Bac+5 – diplôme d’ingénieur</li>
+                        <li>Tronc commun scientifique & informatique, puis majeures de spécialisation</li>
+                        <li>Stages en entreprise & possibilités de semestre à l’étranger</li>
+                        <li>Alternance possible en fin de cursus selon la spécialité</li>
+                    </ul>
+                    <a href="contact.html#contactForm" class="btn primary">Candidater au cycle ingénieur</a>
+                </div>
+            </article>
+
+            <!-- PROGRAMMES EXPERTS -->
+            <article id="expert-numerique" class="programme-detail card">
+                <div class="programme-media">
+                    <img src="images/programme-expert.jpg" alt="Programme expert du numérique" class="programme-img">
+                </div>
+                <div class="programme-content">
+                    <h3>Programmes Experts du numérique</h3>
+                    <p>
+                        Formations orientées métier dans les domaines du numérique : cybersécurité, développement
+                        web et mobile, data, communication digitale, etc.
+                    </p>
+                    <ul>
+                        <li>Parcours en 2 à 5 ans selon le programme</li>
+                        <li>Approche concrète, proche des besoins des entreprises</li>
+                        <li>Nombreux projets, workshops et certifications possibles</li>
+                        <li>Alternance fortement encouragée sur les dernières années</li>
+                    </ul>
+                    <a href="contact.html#contactForm" class="btn primary">Candidater à un programme expert</a>
+                </div>
+            </article>
+
+            <!-- ALTERNANCE -->
+            <article id="alternance" class="programme-detail card">
+                <div class="programme-media">
+                    <img src="images/programme-alternance.jpg" alt="Étudiant en alternance" class="programme-img">
+                </div>
+                <div class="programme-content">
+                    <h3>Alternance & apprentissage</h3>
+                    <p>
+                        L’alternance permet de combiner cours à l’EFREI et expérience professionnelle en entreprise,
+                        dans des domaines comme le développement, les réseaux, la cybersécurité, la data, etc.
+                    </p>
+                    <ul>
+                        <li>Rythme d’alternance adapté aux besoins des entreprises</li>
+                        <li>Expérience significative sur le CV avant le diplôme</li>
+                        <li>Fort taux d’embauche à l’issue du cursus</li>
+                        <li>Accompagnement par le service relations entreprises</li>
+                    </ul>
+                    <a href="contact.html#contactForm" class="btn primary">Candidater en alternance</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- TABLEAU (pour l’exercice) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Résumé des principaux cursus</h2>
+
+            <div class="table-wrapper reveal">
+                <table class="styled-table">
+                    <thead>
+                    <tr>
+                        <th>Formation</th>
+                        <th>Niveau</th>
+                        <th>Durée</th>
+                        <th>Principaux axes</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Cycle Ingénieur</td>
+                        <td>Bac +5</td>
+                        <td>5 ans</td>
+                        <td>Informatique, sciences, majeures de spécialisation, projets & stages.</td>
+                    </tr>
+                    <tr>
+                        <td>Programmes Experts</td>
+                        <td>Bac +3 / Bac +5</td>
+                        <td>2 à 5 ans</td>
+                        <td>Cybersécurité, développement, data, communication & management.</td>
+                    </tr>
+                    <tr>
+                        <td>Parcours en alternance</td>
+                        <td>Selon programme</td>
+                        <td>1 à 3 ans</td>
+                        <td>Formation en école + expérience en entreprise, missions concrètes.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="note">
+                Pour plus d’informations détaillées (prérequis, volumes horaires, maquettes pédagogiques),
+                veuillez contacter le département via le formulaire de contact.
+            </p>
+        </div>
+    </section>
+
+    <!-- CAMPUS -->
+    <section class="section bg-light reveal" id="campus">
+        <div class="container">
+            <h2 class="section-title">Nos campus</h2>
+            <div class="grid cards-2">
+                <article class="card">
+                    <h3>Campus Paris – Villejuif</h3>
+                    <p>
+                        Campus principal du département informatique, situé au sud de Paris.
+                    </p>
+                    <p>
+                        <strong>Adresse :</strong> 30–32 avenue de la République, 94800 Villejuif<br>
+                        <strong>Accès :</strong> Métro, bus, tram – proche de Paris.<br>
+                        <strong>Vie étudiante :</strong> associations, clubs, espaces de coworking.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Campus Bordeaux</h3>
+                    <p>
+                        Campus dédié aux formations numériques et à l’alternance dans une métropole dynamique.
+                    </p>
+                    <p>
+                        <strong>Adresse :</strong> 83 rue Lucien Faure, 33000 Bordeaux<br>
+                        <strong>Quartier :</strong> Bassins à flot, quartier en plein développement.<br>
+                        <strong>Avantages :</strong> écosystème numérique, entreprises partenaires régionales.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTENAIRES INTERNATIONAUX -->
+    <section class="section reveal" id="partenaires">
+        <div class="container">
+            <h2 class="section-title">Partenaires internationaux </h2>
+            <p class="note">
+                L’EFREI dispose de nombreux partenariats académiques à l’étranger. Voici quelques universités
+                avec lesquelles des échanges ou doubles diplômes sont possibles.
+            </p>
+
+            <div class="partners-carousel">
+                <!-- Tu peux adapter les noms de fichiers image à tes logos -->
+                <a class="partner-logo" href="https://www.sdu.dk" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-sdu.png" alt="University of Southern Denmark">
+                    <span>Univ. of Southern Denmark</span>
+                </a>
+                <a class="partner-logo" href="https://www.coventry.ac.uk" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-coventry.png" alt="Coventry University">
+                    <span>Coventry University</span>
+                </a>
+                <a class="partner-logo" href="https://www.bradford.ac.uk" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-bradford.png" alt="University of Bradford">
+                    <span>Univ. of Bradford</span>
+                </a>
+                <a class="partner-logo" href="https://www.staffs.ac.uk" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-staffordshire.png" alt="Staffordshire University">
+                    <span>Staffordshire University</span>
+                </a>
+                <a class="partner-logo" href="https://www.agh.edu.pl" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-agh.png" alt="AGH University of Science and Technology">
+                    <span>AGH Univ. of Science & Tech.</span>
+                </a>
+                <a class="partner-logo" href="https://www.dcu.ie" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-dcu.png" alt="Dublin City University">
+                    <span>Dublin City Univ.</span>
+                </a>
+                <a class="partner-logo" href="https://www.usal.es" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-salamanca.png" alt="Universidad de Salamanca">
+                    <span>Univ. de Salamanca</span>
+                </a>
+                <a class="partner-logo" href="https://www.cput.ac.za" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-cput.png" alt="Cape Peninsula University of Technology">
+                    <span>CPUT – South Africa</span>
+                </a>
+                <a class="partner-logo" href="https://www.bfh.ch" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-bfh.png" alt="Bern University of Applied Sciences">
+                    <span>Bern Univ. of Applied Sci.</span>
+                </a>
+                <a class="partner-logo" href="https://www.uqac.ca" target="_blank" rel="noopener noreferrer">
+                    <img src="images/partner-uqac.png" alt="Université du Québec à Chicoutimi">
+                    <span>UQAC – Canada</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2025 Département Informatique – EFREI</p>
+        <a href="contact.html">À propos du projet</a>
+    </div>
+</footer>
+</body>
+</html>

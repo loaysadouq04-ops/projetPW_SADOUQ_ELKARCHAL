@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil – Département Informatique EFREI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand">
+            <img src="images/logo-efrei.png" alt="Logo EFREI" class="logo">
+            <span class="brand-text">Département Informatique</span>
+        </a>
+
+        <button class="nav-toggle" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="mainNav">
+            <a href="index.html" class="nav-link active">Accueil</a>
+            <a href="formations.html" class="nav-link">Formations</a>
+            <a href="equipe.html" class="nav-link">Équipe enseignante</a>
+            <a href="contact.html" class="nav-link">Contact / À propos</a>
+            <button id="darkToggle" class="dark-toggle" type="button" aria-label="Activer le mode sombre">🌙</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero reveal">
+        <div class="container hero-inner">
+            <div>
+                <h1>Département Informatique – EFREI</h1>
+                <p>
+                    Devenez ingénieur ou expert du numérique : développement, cybersécurité,
+                    réseaux, data & intelligence artificielle.
+                </p>
+                <div class="hero-actions">
+                    <a href="formations.html" class="btn primary">Découvrir les programmes</a>
+                    <a href="contact.html#contactForm" class="btn secondary">Candidater / nous écrire</a>
+                </div>
+            </div>
+            <div class="hero-highlight">
+                <p class="badge">2025–2026</p>
+                <p>Projets, labs, alternance et mobilité internationale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTUALITÉS AVEC IMAGE + FLÈCHES -->
+    <section class="section section-actualites reveal">
+        <div class="section-overlay"></div>
+        <div class="container">
+            <h2 class="section-title light-title">Actualités du département</h2>
+
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slide active">
+                        <h3>Informatique & IA</h3>
+                        <p>Projets de Machine Learning, data et IA appliquée.</p>
+                    </div>
+                    <div class="carousel-slide">
+                        <h3>Cybersécurité</h3>
+                        <p>Labs Red Team / Blue Team, CTF et sécurité des SI.</p>
+                    </div>
+                    <div class="carousel-slide">
+                        <h3>Vie de campus</h3>
+                        <p>Hackathons, associations étudiantes et événements internationaux.</p>
+                    </div>
+                </div>
+
+                <button class="carousel-arrow left" type="button" aria-label="Actualité précédente">❮</button>
+                <button class="carousel-arrow right" type="button" aria-label="Actualité suivante">❯</button>
+            </div>
+
+            <div class="carousel-dots">
+                <button class="dot active" aria-label="Actualité 1"></button>
+                <button class="dot" aria-label="Actualité 2"></button>
+                <button class="dot" aria-label="Actualité 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMMES (LIENS VERS FORMATIONS) -->
+    <section class="section reveal">
+        <div class="container">
+            <h2 class="section-title">Nos grands programmes</h2>
+            <div class="grid cards-3">
+                <article class="card programme-card">
+                    <h3>Cycle Ingénieur</h3>
+                    <p>Programme Grande École en 5 ans, avec cycle préparatoire & cycle ingénieur.</p>
+                    <a href="formations.html#cycle-ingenieur" class="btn secondary">En savoir plus</a>
+                </article>
+
+                <article class="card programme-card">
+                    <h3>Programmes Experts</h3>
+                    <p>Formations d’expertise dans le numérique : cyber, data, développement, etc.</p>
+                    <a href="formations.html#expert-numerique" class="btn secondary">Découvrir</a>
+                </article>
+
+                <article class="card programme-card">
+                    <h3>Alternance</h3>
+                    <p>Combiner cours à l’EFREI et expérience en entreprise dans le numérique.</p>
+                    <a href="formations.html#alternance" class="btn secondary">Voir l’alternance</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVANTAGES -->
+    <section class="section reveal">
+        <div class="container">
+            <h2 class="section-title">Pourquoi choisir le département Informatique ?</h2>
+            <div class="grid cards-3">
+                <article class="card">
+                    <h3>Formations complètes</h3>
+                    <p>Des parcours du post-bac au bac+5, orientés métiers du numérique.</p>
+                </article>
+                <article class="card">
+                    <h3>Pédagogie par projet</h3>
+                    <p>Travail en équipe, projets concrets, présentations orales, livrables pros.</p>
+                </article>
+                <article class="card">
+                    <h3>Ouverture internationale</h3>
+                    <p>Nombreux partenaires à l’étranger et semestres d’étude hors de France.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2025 Département Informatique – EFREI</p>
+        <a href="contact.html">À propos du projet</a>
+    </div>
+</footer>
+</body>
+</html>
